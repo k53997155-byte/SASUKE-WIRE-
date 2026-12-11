@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#04070d" />
+  <title>SASUKE WIRE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=JetBrains+Mono:wght@500;700;800&family=Rubik:wght@400;500;600&family=Cairo:wght@500;700;900&display=swap" />
+  <link rel="stylesheet" href="style.css?v=18" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="bg-fx" aria-hidden="true">
+      <i class="fx-orb a"></i>
+      <i class="fx-orb b"></i>
+      <i class="fx-orb c"></i>
+      <i class="fx-grid"></i>
+      <i class="fx-spark s1"></i>
+      <i class="fx-spark s2"></i>
+      <i class="fx-spark s3"></i>
+      <i class="fx-spark s4"></i>
+      <i class="fx-spark s5"></i>
+      <i class="fx-spark s6"></i>
+      <i class="fx-vignette"></i>
+    </div>
+
+    <!-- ─────────── LOGIN ─────────── -->
+    <div id="authView" class="login view-enter">
+      <div class="login-top">
+        <div class="lang">
+          <button type="button" class="lang-btn frame" id="langBtn" aria-haspopup="menu" aria-label="Language">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"></path></svg>
+            <span class="lang-code">EN</span>
+          </button>
+          <div class="lang-menu" role="menu">
+            <button type="button" role="menuitemradio" class="lang-item" data-lang="en" dir="ltr">
+              <span>English</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+            </button>
+            <button type="button" role="menuitemradio" class="lang-item" data-lang="ar" dir="rtl">
+              <span>العربية</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-hero">
+        <img class="logo logo-lg" src="assets/sasuke-wire-logo.jpg" alt="SASUKE WIRE" draggable="false" />
+        <p class="tagline" data-i18n="tagline">SASUKE WIRE</p>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate autocomplete="off">
+        <label class="field-label" for="keyInput"><i class="sq"></i><span data-i18n="keyLbl">مفتاح الوصول</span></label>
+        <div class="key-field frame" id="keyField">
+          <input id="keyInput" name="key" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="19" placeholder="ZX-XXXX-XXXX-XXXX" aria-label="Access key" />
+          <button type="button" class="btn-chip" id="pasteBtn" data-i18n="paste">لصق</button>
+        </div>
+        <p class="form-error" id="loginErr" role="alert"></p>
+        <div class="turnstile-box" id="turnstileBox"></div>
+        <button type="submit" class="btn-primary cut2" id="loginBtn">
+          <svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle class="spin-track" cx="12" cy="12" r="9.5"></circle><circle class="spin-arc" cx="12" cy="12" r="9.5"></circle></svg>
+          <span class="btn-label" id="loginBtnText" data-i18n="loginBtn">تفعيل</span>
+        </button>
+        <a class="get-key" id="getKeyBtn" href="https://t.me/ziiroxcheat" target="_blank" rel="noopener noreferrer">
+          <svg class="ic tg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 4.1 18 19.9c-.3 1.2-1 1.5-2 .9l-5.4-4-2.6 2.5c-.3.3-.5.5-1.1.5l.4-5.6L17.5 5c.4-.4-.1-.6-.7-.2L5.9 12.3l-4.4-1.4c-1-.3-1-1 .2-1.5L19.9 2.2c.9-.3 1.9.2 1.7 1.9z"/></svg>
+          <span data-i18n="getKey">الحصول على مفتاح</span>
+        </a>
+        <p class="login-note dim" data-i18n="loginHintDim">يبدأ وقتك عند الاتصال.</p>
+        <button type="button" class="link-btn" id="resetDevBtnAuth" data-i18n="resetDev">تغيير الجهاز</button>
+      </form>
+    </div>
+
+    <!-- ─────────── DASHBOARD ─────────── -->
+    <div id="dashView" class="dash hidden">
+      <header class="topbar">
+        <img class="topbar-logo" src="assets/sasuke-wire-logo.jpg" alt="SASUKE WIRE" draggable="false" />
+        <div class="topbar-end">
+          <div class="lang">
+            <button type="button" class="lang-btn frame" id="langBtn2" aria-haspopup="menu" aria-label="Language">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"></path></svg>
+              <span class="lang-code">EN</span>
+            </button>
+            <div class="lang-menu" role="menu">
+              <button type="button" role="menuitemradio" class="lang-item" data-lang="en" dir="ltr">
+                <span>English</span>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+              </button>
+              <button type="button" role="menuitemradio" class="lang-item" data-lang="ar" dir="rtl">
+                <span>العربية</span>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page" id="pageMain">
+        <!-- HOME -->
+        <section id="tab-home" class="tab-page" role="tabpanel">
+          <div class="status-row">
+            <span class="pill on" id="statusPill"><i></i><span id="statusText" data-i18n="active">ACTIVE</span></span>
+            <span class="refreshed" id="refreshed"><span data-i18n="live">LIVE</span></span>
+          </div>
+
+          <div class="gauge" id="gauge">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="gauge-glow"></div>
+            <svg class="gauge-svg" viewBox="0 0 300 284" aria-hidden="true">
+              <g id="ticks"></g>
+              <circle id="gaugeMark" class="gauge-mark" cx="150" cy="0" r="4.5"></circle>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-brand" dir="ltr">
+                <span class="gb-rule"></span>
+                <span class="gb-word">SASUKE<b>WIRE</b></span>
+                <span class="gb-rule"></span>
+              </div>
+              <div class="time-left" id="daysLeft">0</div>
+              <div class="time-label" id="timeLabel" data-i18n="daysLeft">يوم متبقٍ</div>
+              <div class="gauge-timer" id="timer">00:00:00</div>
+            </div>
+          </div>
+
+          <div class="key-row frame">
+            <span class="key-value" id="keyOut" dir="ltr">—</span>
+            <button class="btn-chip" id="copyKey" type="button" data-i18n="copy">COPY</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat frame">
+              <span class="mono-label" data-i18n="keyName">اسم المفتاح</span>
+              <b id="keyName">—</b>
+            </div>
+            <div class="stat frame">
+              <span class="mono-label" data-i18n="device">الجهاز</span>
+              <b class="mono" id="deviceOut" dir="ltr">—</b>
+            </div>
+            <div class="stat frame">
+              <span class="mono-label" data-i18n="expiresAt">ينتهي في</span>
+              <b id="expiresAtHome">—</b>
+            </div>
+          </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="tab-features" class="tab-page hidden" role="tabpanel">
+          <h2 class="page-title" data-i18n="featuresTitle">الميزات</h2>
+          <p class="page-sub" data-i18n="featuresDesc">فعّل الميزة التي تريدها، ثم اضغط إضافة الاشتراك.</p>
+
+          <div class="features">
+            <article class="feature frame">
+              <div class="feature-head">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path><circle cx="12" cy="12" r="1.4"></circle></svg>
+                </span>
+                <div class="feature-info">
+                  <b><span dir="ltr">AIM BOT</span></b>
+                  <small class="feature-state">اشتراك مستقل</small>
+                </div>
+              </div>
+              <button class="feature-activate cut2" type="button" data-feature="aimbot" aria-pressed="false">
+                <span class="btn-label" data-i18n="featureActivate">تفعيل</span>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+              </button>
+            </article>
+
+          </div>
+
+          <p class="note" data-i18n="featuresNote">كل ميزة تُضاف كاشتراك منفصل داخل Happ، وتعمل بنفس المفتاح والجهاز.</p>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="tab-settings" class="tab-page hidden" role="tabpanel">
+          <h2 class="page-title" data-i18n="settingsTitle">الإعدادات</h2>
+          <p class="page-sub" data-i18n="settingsDesc">إدارة جلستك وبيانات الاشتراك.</p>
+
+          <div class="settings">
+            <button class="key-row frame" id="langRow" type="button">
+              <span class="row-lbl" data-i18n="langLabel">اللغة</span>
+              <span class="row-val" id="langVal">العربية</span>
+            </button>
+            <button class="key-row frame" id="copyKey2" type="button">
+              <span class="row-lbl" data-i18n="copyKey">نسخ المفتاح</span>
+              <span class="row-val" data-i18n="copy">COPY</span>
+            </button>
+            <button class="key-row frame" id="resetDevBtn" type="button">
+              <span class="row-lbl" data-i18n="resetDev">تغيير الجهاز</span>
+              <span class="row-val">&rarr;</span>
+            </button>
+            <div class="key-row frame">
+              <span class="row-lbl" data-i18n="expiresAt">ينتهي في</span>
+              <span class="row-val" id="expiresAt">—</span>
+            </div>
+            <button class="key-row frame danger" id="logoutBtn" type="button">
+              <span class="row-lbl" data-i18n="logout">تسجيل الخروج</span>
+              <span class="row-val">&rarr;</span>
+            </button>
+          </div>
+
+          <p class="note" data-i18n="note">الاشتراك مرتبط بجهاز واحد فقط، ولا يعمل على جهاز آخر.</p>
+        </section>
+
+        <!-- CTA (home only) -->
+        <div class="cta-wrap" id="homeCta">
+          <button class="cta cut2" id="addSubBtn" type="button">
+            <span class="cta-text">
+              <b data-i18n="addSub">إضافة الاشتراك</b>
+              <small data-i18n="addSubSmall">يفتح Happ ويضيف الاشتراك تلقائيًا</small>
+            </span>
+            <span class="cta-plus cut">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </span>
+          </button>
+        </div>
+      </main>
+
+      <nav class="tabbar" role="tablist" aria-label="Dashboard">
+        <span class="tab-bubble" aria-hidden="true"></span>
+        <button class="tab active" data-tab="home" type="button" role="tab" aria-selected="true">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"></path><path d="M6 10v9h12v-9"></path></svg>
+          <span data-i18n="tabHome">الرئيسية</span>
+        </button>
+        <button class="tab" data-tab="features" type="button" role="tab" aria-selected="false">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3z"></path><path d="m3 12 9 4.5L21 12"></path><path d="m3 16.5 9 4.5 9-4.5"></path></svg>
+          <span data-i18n="tabFeatures">الميزات</span>
+        </button>
+        <button class="tab" data-tab="settings" type="button" role="tab" aria-selected="false">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+          <span data-i18n="tabSettings">الإعدادات</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="turnstile.js?v=5"></script>
+  <script src="app.js?v=19"></script>
+</html>
